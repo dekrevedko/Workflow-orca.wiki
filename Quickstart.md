@@ -4,7 +4,7 @@ run consists of typed node workflows with explicit dependencies.
 
 ## Run the examples
 
-Install the .NET 10 SDK selected by [global.json](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/global.json). Run these
+Install the .NET 10 SDK selected by [global.json](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/global.json). Run these
 commands from the repository root. The examples use project references and
 require no database or broker.
 
@@ -16,9 +16,9 @@ dotnet run --project samples/OrcaCore.Examples -- --dag
 
 | Command argument | Expected application output | Source |
 | --- | --- | --- |
-| None | `result: 42` | [Typed ephemeral workflow](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.Examples/ExampleRunner.cs) |
-| `--structured` | `Parallel [8, 5], one successful branch [4], one failure requires review, ForEach [30, 10, 20].` | [Structured workflows](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.Examples/StructuredExample.cs) |
-| `--dag` | `DAG dependent output: 42` | [Typed DAG](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.Examples/DagExample.cs) |
+| None | `result: 42` | [Typed ephemeral workflow](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.Examples/ExampleRunner.cs) |
+| `--structured` | `Parallel [8, 5], one successful branch [4], one failure requires review, ForEach [30, 10, 20].` | [Structured workflows](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.Examples/StructuredExample.cs) |
+| `--dag` | `DAG dependent output: 42` | [Typed DAG](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.Examples/DagExample.cs) |
 
 The structured and DAG examples use process-local storage for their durable
 workflows. The DAG example maps the first node's typed output into the second
@@ -46,10 +46,10 @@ Keep definition IDs stable in deployed applications. Increment the definition
 version when changing authored behavior, including code inside selectors or
 output projectors. For another application, install the appropriate engine
 package and keep OrcaCore package versions aligned.
-[Package installation](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/packages.md)
+[Package installation](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/packages.md)
 
 For ephemeral host lifetime, shutdown, and retention, see the
-[ephemeral engine guide](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/ephemeral-engine-developer-guide.md). For durable
+[ephemeral engine guide](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/ephemeral-engine-developer-guide.md). For durable
 workers, callbacks, and broker delivery, see [durable workflows](https://github.com/dekrevedko/Workflow-orca/wiki/Durable-workflows).
 These guides describe the current checkout. The
-[normative source map](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/normative-source-map.md) identifies the requirements.
+[normative source map](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/normative-source-map.md) identifies the requirements.

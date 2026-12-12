@@ -10,7 +10,7 @@ The sample prints `Approved and dispatched order-42 while order-41 was still wai
 Each order releases its preparation ticket before waiting for approval. With
 one ticket available, the second order can prepare and finish while the first
 is still parked. The development provider and example dispatcher keep their
-data in this process. [Approval workflow source](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.SampleHost/ApprovalExample.cs)
+data in this process. [Approval workflow source](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.SampleHost/ApprovalExample.cs)
 
 ## Build the worker and callback roles
 
@@ -23,15 +23,15 @@ stage definitions with `AddWorkflow` before building the host. Register an
 host before serving application requests so the continuation, timer,
 reconciliation and outbox services can run. Stop the host to drain active
 work within its shutdown budget.
-[Host registration](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.SampleHost/Program.cs)
+[Host registration](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.SampleHost/Program.cs)
 
 A separate callback process can register the same durable store and
 `AddOrcaCoreDurableEventIngress()`, then resolve `IWorkflowEventIngress`. That
 role persists inbound events and hands off continuations to a worker. Engine
 hosts also expose the ingress port. Add `AddOrcaCoreDag(DagHostOptions)` to a
 durable engine host when it should coordinate DAG runs.
-[Role registration source](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/src/OrcaCore.Durable.Hosting/OrcaCoreDurableEngineServiceCollectionExtensions.cs) ·
-[DAG example](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.Examples/DagExample.cs)
+[Role registration source](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/src/OrcaCore.Durable.Hosting/OrcaCoreDurableEngineServiceCollectionExtensions.cs) ·
+[DAG example](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.Examples/DagExample.cs)
 
 ## Start, observe, and recover
 
@@ -47,7 +47,7 @@ a terminal status without successful output, catch
 for application decisions. The wait token controls only local observation.
 To request workflow cancellation, call `RequestCancellationAsync` on the
 instance handle.
-[Workflow facade](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/src/OrcaCore.Abstractions/Facades/WorkflowFacadeContracts.cs)
+[Workflow facade](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/src/OrcaCore.Abstractions/Facades/WorkflowFacadeContracts.cs)
 
 Use the same store and schema when replacing a worker. Install the compatible
 definition version and fingerprint with its step types before starting the
@@ -55,8 +55,8 @@ replacement. Committed state, execution position, and pending continuations
 let it resume. An instance can park when the required version is missing.
 Keep old definitions registered while they still have live work, and give
 changes to step or projector behavior a new definition version.
-[Durable driver requirements](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/specs/16-requirements-durable-driver.md) ·
-[PostgreSQL load and restore pilot](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/eng/qualification/PostgreSqlV1/README.md)
+[Durable driver requirements](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/specs/16-requirements-durable-driver.md) ·
+[PostgreSQL load and restore pilot](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/eng/qualification/PostgreSqlV1/README.md)
 
 ## Handle delivery and failures
 
@@ -77,9 +77,9 @@ changes to step or projector behavior a new definition version.
   External work can continue after a logical timeout. Protected capacity can
   remain held until trusted stop or completion evidence arrives.
 
-[Broker adapter examples](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/samples/OrcaCore.SampleHost/BrokerAdapters/README.md) ·
-[Step execution context](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/src/OrcaCore.Abstractions/Steps/StepContext.cs) ·
-[Resource governance guidance](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/observability/resource-governance-dashboard.md)
+[Broker adapter examples](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/samples/OrcaCore.SampleHost/BrokerAdapters/README.md) ·
+[Step execution context](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/src/OrcaCore.Abstractions/Steps/StepContext.cs) ·
+[Resource governance guidance](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/observability/resource-governance-dashboard.md)
 
 ## Select the storage and deployment boundary
 
@@ -89,5 +89,5 @@ SQL Server is experimental. Use the in-memory provider for development and
 tests in a single process. OrcaCore is prerelease. Check qualification for
 the package version and environment you deploy. The application owns network
 endpoints, credentials, broker integration, and operator authorization.
-[Storage and readiness notes](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/production-readiness.md) ·
-[Package installation](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/packages.md)
+[Storage and readiness notes](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/production-readiness.md) ·
+[Package installation](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/packages.md)

@@ -2,7 +2,7 @@ Welcome to the Workflow-orca wiki!
 
 **Start a workflow → coordinate work → operate the host**
 
-Choose a path by what your application needs to survive. The examples run from a source checkout with the [.NET SDK selected by the repo](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/global.json). To consume published packages, follow the [installation guide](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/README.md#use-in-another-project).
+Choose a path by what your application needs to survive. The examples run from a source checkout with the [.NET SDK selected by the repo](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/global.json). To consume published packages, follow the [installation guide](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/README.md#use-in-another-project).
 
 | I want to… | Start here | Check your result |
 | --- | --- | --- |
@@ -15,12 +15,12 @@ Choose a path by what your application needs to survive. The examples run from a
 
 ## Choose a deployment
 
-- **Ephemeral** keeps work in the host process. Plan for [shutdown and dependency lifetime](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/ephemeral-engine-developer-guide.md#shutdown-drain-recipes).
-- **Durable** persists workflow progress. PostgreSQL 17 is the initial 1.0 target. Keep database-backed recovery testing separate from the in-memory examples. [Storage tiers](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/production-readiness.md#durable-storage-support)
-- **Typed DAG** adds dependency tracking to a durable host. Use it when nodes need independent workflow identities and observable results. [DAG observer limits](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/production-readiness.md#dag-observer-envelope)
+- **Ephemeral** keeps work in the host process. Plan for [shutdown and dependency lifetime](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/ephemeral-engine-developer-guide.md#shutdown-drain-recipes).
+- **Durable** persists workflow progress. PostgreSQL 17 is the initial 1.0 target. Keep database-backed recovery testing separate from the in-memory examples. [Storage tiers](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/production-readiness.md#durable-storage-support)
+- **Typed DAG** adds dependency tracking to a durable host. Use it when nodes need independent workflow identities and observable results. [DAG observer limits](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/production-readiness.md#dag-observer-envelope)
 
 ## Follow the release
 
-See the [published package record](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/github-publishing-status.md), [RC1 progress](https://github.com/dekrevedko/Workflow-orca/pull/69) and [1.0 acceptance checklist](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/v1-acceptance-checklist.md). The wiki follows the source tree. For behavior at a particular release, use that tag's documentation.
+See the [published package record](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/github-publishing-status.md), [RC1 progress](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/README.md#road-to-rc1) and [1.0 acceptance checklist](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/v1-acceptance-checklist.md). The wiki follows the source tree. For behavior at a particular release, use that tag's documentation.
 
-[Documentation map](https://github.com/dekrevedko/Workflow-orca/blob/aebb80f3b982d9db54d792a72d9ee5666a3f6de8/docs/README.md) · [Examples](https://github.com/dekrevedko/Workflow-orca/wiki/Examples) · [Troubleshooting](https://github.com/dekrevedko/Workflow-orca/wiki/Troubleshooting) · [Verification](https://github.com/dekrevedko/Workflow-orca/wiki/Verification)
+[Documentation map](https://github.com/dekrevedko/Workflow-orca/blob/71d8ba9b512a8496970ec5e80a6a7edd2a7e5618/docs/README.md) · [Examples](https://github.com/dekrevedko/Workflow-orca/wiki/Examples) · [Troubleshooting](https://github.com/dekrevedko/Workflow-orca/wiki/Troubleshooting) · [Verification](https://github.com/dekrevedko/Workflow-orca/wiki/Verification)
